@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+
+  <服務A>:
+    image: <image-name>
+    container_name: <container-name>
+    ports:
+      - "<本機port>:<容器port>"
+    environment:
+      - KEY=value
+      - ANYTHING=foo
+    volumes:
+      - "<主機資料夾>:<容器資料夾>"
+    depends_on:
+      - <服務B>
+    restart: unless-stopped
+
+  <服務B>:
+    image: <image-name>
+    ports:
+      - "xxxx:xxxx"
+    environment:
+      - KEY=value
+    restart: unless-stopped

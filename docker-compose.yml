@@ -1,0 +1,24 @@
+services:
+  changedetection:
+    image: dgtlmoon/changedetection.io:0.51.3
+    container_name: changedetection
+    ports:
+      - "5000:5000"
+    environment:
+      - TZ=Asia/Taipei
+      - PLAYWRIGHT_DRIVER_URL=ws://playwright-chrome:3000
+    volumes:
+      - ./changedetection-data:/datastore
+    restart: unless-stopped
+    depends_on:
+      - playwright-chrome
+
+  playwright-chrome:
+    image: dgtlmoon/sockpuppetbrowser:latest   # ★ 把 0.9.8 改成 latest
+    container_name: playwright-chrome
+    restart: unless-stopped
+    environment:
+      - SCREEN_WIDTH=1920
+      - SCREEN_HEIGHT=1024
+      - SCREEN_DEPTH=16
+      - MAX_CONCURRENT_CHROME_PROCESSES=10
